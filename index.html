@@ -147,6 +147,101 @@
       .main { grid-template-columns: 1fr; }
     }
 
+    @media (max-width: 600px) {
+      .header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 16px;
+      }
+
+      .header h1 { font-size: 20px; }
+      .header .subtitle { font-size: 12px; }
+
+      .controls {
+        padding: 16px;
+        gap: 12px;
+      }
+
+      .control-group {
+        width: 100%;
+      }
+
+      .control-group select {
+        width: 100%;
+      }
+
+      .control-group > div {
+        display: flex;
+        width: 100%;
+      }
+
+      .control-group > div button {
+        flex: 1;
+      }
+
+      .custom-input-section {
+        padding: 0 16px 12px;
+      }
+
+      .main {
+        padding: 0 16px 16px;
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .ideas-list {
+        padding: 8px;
+        max-height: none;
+      }
+
+      .idea-card {
+        padding: 12px;
+      }
+
+      .idea-card h4 {
+        font-size: 13px;
+        padding-right: 28px;
+      }
+
+      .idea-card .slides ol {
+        font-size: 11px;
+        line-height: 1.7;
+        padding-left: 14px;
+      }
+
+      .export-bar {
+        flex-direction: column;
+        padding: 12px 16px;
+        gap: 10px;
+      }
+
+      .export-actions {
+        flex-wrap: wrap;
+        width: 100%;
+      }
+
+      .export-actions button {
+        flex: 1;
+        min-width: calc(50% - 4px);
+        padding: 10px 12px;
+        font-size: 12px;
+      }
+
+      button {
+        padding: 10px 16px;
+        font-size: 13px;
+      }
+
+      .channel-header {
+        padding: 12px 14px;
+      }
+
+      .channel-header h2 {
+        font-size: 14px;
+      }
+    }
+
     .channel {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -376,7 +471,7 @@
   <div class="header">
     <div>
       <h1>Execufy Content Engine</h1>
-      <div class="subtitle">Generate content ideas for vendor & org acquisition</div>
+      <div class="subtitle">Hospitality-focused content for vendor & org acquisition</div>
     </div>
     <div style="display:flex;gap:8px">
       <button class="btn-primary" onclick="generateAll()">Generate All Ideas</button>
@@ -425,7 +520,7 @@
     <details>
       <summary>Custom Context / Campaign Brief (optional)</summary>
       <div class="inner">
-        <textarea id="customContext" placeholder="Add any specific context, campaign themes, or messaging pillars you want the ideas to align with...&#10;&#10;e.g., 'We're launching a new vendor tier system' or 'Focus on construction industry vendors'"></textarea>
+        <textarea id="customContext" placeholder="Add any specific context, campaign themes, or messaging pillars...&#10;&#10;e.g., 'Focus on F&amp;B vendors this month' or 'Targeting private clubs in the Southeast'"></textarea>
       </div>
     </details>
   </div>
@@ -433,7 +528,7 @@
   <div class="main">
     <div class="channel" id="vendorChannel">
       <div class="channel-header">
-        <h2><span class="badge badge-vendor">VENDOR</span> Vendor Acquisition</h2>
+        <h2><span class="badge badge-vendor">VENDOR</span> Vendor Marketplace</h2>
         <button class="btn-outline" style="font-size:12px;padding:6px 12px" onclick="clearChannel('vendor')">Clear</button>
       </div>
       <div class="loading" id="vendorLoading">
@@ -449,7 +544,7 @@
 
     <div class="channel" id="orgChannel">
       <div class="channel-header">
-        <h2><span class="badge badge-org">ORG</span> Org Acquisition</h2>
+        <h2><span class="badge badge-org">ORG</span> Organization Track</h2>
         <button class="btn-outline" style="font-size:12px;padding:6px 12px" onclick="clearChannel('org')">Clear</button>
       </div>
       <div class="loading" id="orgLoading">
@@ -482,473 +577,631 @@
     let allIdeas = { vendor: [], org: [] };
 
     // ==========================================
-    // CONTENT IDEA DATABASE
+    // VENDOR CONTENT IDEAS — Hospitality Marketplace
+    // Categories: F&B, FF&E, Tech/AV, Staffing, Maintenance,
+    // Uniforms, Marketing, Finance, Consulting
     // ==========================================
 
     const vendorThemes = [
       {
-        category: "Growth & Revenue",
+        category: "Pilot Program & Growth",
         ideas: [
           {
             format: "carousel",
-            title: "5 Revenue Streams You're Missing as a Vendor",
-            hook: "Most vendors leave 40% of potential revenue on the table.",
+            title: "50 Founding Vendor Spots. 12 Months Free. Here's the Deal.",
+            hook: "We're hand-picking 50 hospitality vendors to build the marketplace with us.",
             slides: [
-              "Hook: Most vendors leave 40% of potential revenue on the table",
-              "Stream 1: Government & enterprise RFPs (they come to YOU)",
-              "Stream 2: Recurring procurement contracts",
-              "Stream 3: Multi-org partnerships via one profile",
-              "Stream 4: Emergency/rush orders at premium rates",
-              "Stream 5: Preferred vendor status = auto-invites",
-              "CTA: Join Execufy and unlock all 5 today"
+              "Hook: We're hand-picking 50 hospitality vendors to build the marketplace with us.",
+              "What you get: 12 months completely free on Execufy",
+              "Full product listing across every SKU, service, and package",
+              "Direct access to private clubs, hotels, and resorts sending RFPs",
+              "Event hosting tools to educate orgs and build trust",
+              "What we ask: 1 event per 90 days (educational, not sales pitches)",
+              "Complete product listings + best-cost pricing commitment",
+              "Respond to RFPs within 72 hours",
+              "Only 50 spots across 9 vendor categories. Once they're gone, they're gone.",
+              "CTA: Apply for your founding vendor spot today"
             ],
-            cta: "Create your free vendor profile on Execufy"
+            cta: "Apply for a founding vendor spot on Execufy"
           },
           {
             format: "post",
-            title: "Stop Chasing Clients. Let Them Find You.",
-            hook: "The best vendors don't cold-call. They get discovered.",
-            description: "Single image post with bold typography. Message: traditional sales is broken for vendors. Smart vendors position themselves where buyers already shop. Execufy puts you in front of orgs actively looking for exactly what you sell.",
-            cta: "Get discovered on Execufy"
+            title: "The Hospitality Industry Has Been Waiting for This Marketplace",
+            hook: "Generic procurement tools weren't built for clubs, hotels, and resorts. We were.",
+            description: "Bold statement post. Position Execufy as purpose-built for hospitality. Unlike generic B2B marketplaces, every feature is designed around how private clubs, hotels, and resorts actually buy. From F&B distribution to FF&E procurement to staffing — one platform, built for your world.",
+            cta: "Join the marketplace built for hospitality vendors"
           },
           {
             format: "carousel",
-            title: "From Side Hustle to Serious Supplier: A Vendor's Journey",
-            hook: "She started with a catering side gig. Now she supplies 12 organisations.",
+            title: "What 12 Free Months on Execufy Actually Looks Like for a Vendor",
+            hook: "Here's exactly what pilot vendors get (and what we expect in return).",
             slides: [
-              "Hook: She started with a catering side gig. Now she supplies 12 organisations.",
-              "Step 1: Created a vendor profile (10 minutes)",
-              "Step 2: Got her first RFP invite within a week",
-              "Step 3: Won a small contract, delivered exceptionally",
-              "Step 4: Got rated 5 stars, became a preferred vendor",
-              "Step 5: Now auto-invited to every relevant opportunity",
-              "Your turn: The platform that grows with you"
+              "Hook: Here's exactly what pilot vendors get — and what we expect in return.",
+              "YOU GET: Full product & service listings with specs, pricing, and media",
+              "YOU GET: Unlimited RFP responses from clubs, hotels, and resorts",
+              "YOU GET: Event hosting — promote webinars and in-person events on platform",
+              "YOU GET: Direct access to hospitality decision-makers (GMs, COOs, procurement)",
+              "WE ASK: Host 1 educational event every 90 days",
+              "WE ASK: Complete your full product catalog during onboarding",
+              "WE ASK: Commit to best-cost pricing (at or below your standard rates)",
+              "WE ASK: Respond to every RFP within 72 hours",
+              "This is a partnership, not a freebie. Apply now."
             ],
-            cta: "Start your vendor journey on Execufy"
+            cta: "Apply for your founding vendor spot"
           },
           {
             format: "reel",
-            title: "POV: You Wake Up to 3 New Contract Opportunities",
-            hook: "When your inbox works FOR you, not against you.",
-            description: "Quick-cut reel showing phone notifications of new RFP invites, quote requests, and contract awards. Relaxed morning routine while business comes in. End screen: 'This is what happens when you list on Execufy.'",
-            cta: "List your business on Execufy"
+            title: "POV: You Just Got Accepted as a Founding Vendor on Execufy",
+            hook: "12 months free. Direct access to clubs and resorts. Your phone is about to blow up.",
+            description: "Quick-cut reel showing: notification of acceptance, setting up product catalog, first RFP landing in inbox, hosting a webinar for 30 club managers, getting a 5-star review. End screen: 'This is what founding vendors experience on Execufy. 50 spots. Apply now.'",
+            cta: "Apply for your founding vendor spot"
           },
           {
             format: "infographic",
-            title: "The Cost of NOT Being on a Procurement Platform",
-            hook: "You're spending R15k/month on marketing that doesn't convert.",
-            description: "Split comparison infographic. Left: traditional vendor marketing costs (ads, cold outreach, networking events, proposals that go nowhere). Right: Execufy approach (one profile, direct RFP invites, zero ad spend). Bottom line showing cost savings.",
-            cta: "Switch to smarter vendor marketing"
+            title: "Founding Vendor vs. Standard Vendor: What You Get at Each Tier",
+            hook: "Early vendors get the best deal. Here's the full breakdown.",
+            description: "3-column comparison. Pilot (0-50): Free for 12 months, full listing, RFPs, events, marketing tools. Growth (50-250): $200/mo, all pilot features + featured placement + analytics + ratings. Scale (250+): Tiered pricing, in-platform purchasing, financing eligibility. Bottom: 'The earlier you join, the more you lock in.'",
+            cta: "Lock in founding vendor pricing"
           }
         ]
       },
       {
-        category: "Trust & Credibility",
+        category: "Rebate Elimination & Best-Cost",
         ideas: [
           {
             format: "carousel",
-            title: "Why Organisations Trust Verified Vendors More",
-            hook: "87% of procurement managers prefer verified vendor profiles.",
+            title: "Why Rebates Are Killing Hospitality Vendors (And What Replaces Them)",
+            hook: "The rebate model is broken. For vendors AND for the clubs you serve.",
             slides: [
-              "Hook: 87% of procurement managers prefer verified vendor profiles",
-              "Problem: Orgs waste weeks vetting vendors manually",
-              "Solution: Execufy verification badges = instant trust",
-              "What gets verified: Business registration, BEE status, track record",
-              "Result: Verified vendors win 3x more contracts",
-              "The trust shortcut every vendor needs",
-              "CTA: Get verified on Execufy today"
+              "Hook: The rebate model is broken. For vendors AND for the clubs you serve.",
+              "The old way: You give a kickback. The club waits months to see it.",
+              "Problem for you: Margin erosion. Pricing games. Distributor dependency.",
+              "Problem for them: Cash flow delay. Hidden true costs. P&L fiction.",
+              "The Execufy model: Best-cost pricing upfront. No rebates. No kickbacks.",
+              "For you: Compete on value, not backroom deals. Win on quality.",
+              "For them: Savings visible at point of purchase. P&L reflects reality.",
+              "Result: Faster decisions, cleaner relationships, more repeat business.",
+              "The vendors who move first set the standard. Be one of them.",
+              "CTA: List on Execufy with transparent pricing"
             ],
-            cta: "Get your verification badge"
+            cta: "Join the marketplace that killed rebates"
           },
           {
             format: "post",
-            title: "Your Competitors Are Already Listed. Are You?",
-            hook: "While you're thinking about it, they're winning contracts.",
-            description: "Bold text post with urgency messaging. Frame it as a competitive advantage that's being claimed by others. FOMO-driven but factual.",
-            cta: "Don't get left behind. Join Execufy."
+            title: "Best-Cost Pricing Isn't a Sacrifice. It's a Competitive Advantage.",
+            hook: "Vendors who commit to transparent pricing win more contracts. Period.",
+            description: "Counterintuitive take post. Address the fear vendors have about committing to best-cost pricing. Frame it as: when orgs see your pricing is transparent and competitive, they trust you more, buy faster, and come back. Rebates created friction. Transparency creates velocity.",
+            cta: "Commit to best-cost pricing on Execufy"
           },
           {
             format: "carousel",
-            title: "How to Build a 5-Star Vendor Reputation (The Right Way)",
-            hook: "Your online reputation is your new business card.",
+            title: "The Rebate Era Is Over. Here's What's Next for Hospitality Vendors.",
+            hook: "For decades, hospitality procurement ran on rebates. That model just expired.",
             slides: [
-              "Hook: Your online reputation is your new business card",
-              "Tip 1: Complete 100% of your vendor profile",
-              "Tip 2: Respond to RFPs within 24 hours",
-              "Tip 3: Always deliver ahead of schedule",
-              "Tip 4: Ask for ratings after every completed contract",
-              "Tip 5: Showcase your best work in your portfolio",
-              "The compound effect: Each 5-star review = more invites",
-              "CTA: Start building your reputation on Execufy"
+              "Hook: For decades, hospitality procurement ran on rebates. That model just expired.",
+              "What rebates really cost vendors: margin pressure, delayed payments, price wars",
+              "What rebates really cost orgs: cash flow gaps, opaque P&L, vendor distrust",
+              "The shift: Clubs and hotels want upfront savings, not promises",
+              "Execufy's model: Best-cost at point of purchase. No rebates. No games.",
+              "What this means for you: Price honestly, win on merit, build real loyalty",
+              "Early movers are already listing. The transition is happening now.",
+              "CTA: Be on the right side of the shift"
             ],
-            cta: "Create your profile and start earning reviews"
+            cta: "List on Execufy — the post-rebate marketplace"
+          },
+          {
+            format: "reel",
+            title: "Rebates vs. Best-Cost: A 30-Second Breakdown",
+            hook: "One model hides the price. The other shows it. Guess which one clubs prefer?",
+            description: "Split screen reel. Left: 'The Rebate Way' — vendor submits inflated price, club buys, waits 90 days for rebate check, rebate is less than expected, confusion. Right: 'The Execufy Way' — vendor lists best price, club sees savings immediately, buys on the spot, vendor gets paid, both happy. Clean, fast, punchy.",
+            cta: "Switch to best-cost on Execufy"
+          },
+          {
+            format: "infographic",
+            title: "Anatomy of a Rebate vs. Anatomy of Best-Cost Pricing",
+            hook: "See where your money actually goes in each model.",
+            description: "Side-by-side flow diagram. Rebate path: Vendor prices high > Club overpays > Distributor takes cut > Rebate calculated > Months later, club gets partial refund. Best-cost path: Vendor lists real price > Club pays fair price > Vendor gets paid > Done. No middleman, no delay. Visual emphasis on simplicity.",
+            cta: "Transparent pricing starts here"
+          }
+        ]
+      },
+      {
+        category: "Category-Specific Vendor Content",
+        ideas: [
+          {
+            format: "carousel",
+            title: "F&B Vendors: Private Clubs Are Your Untapped Market",
+            hook: "Country clubs, yacht clubs, and golf clubs spend millions on F&B annually. Are you in their vendor pool?",
+            slides: [
+              "Hook: Country clubs and golf clubs spend millions on F&B annually. Are you in their vendor pool?",
+              "The opportunity: Clubs run restaurants, banquets, member dining, and events — year-round",
+              "The problem: Most clubs source from the same 2-3 distributors. Limited options.",
+              "What clubs actually want: Specialty suppliers, local producers, competitive pricing",
+              "Why they can't find you: No centralized hospitality marketplace existed. Until now.",
+              "Execufy connects F&B vendors directly with clubs, hotels, and resorts",
+              "List your full catalog. Get RFP invites. Compete on quality, not just price.",
+              "CTA: List your F&B business on Execufy"
+            ],
+            cta: "Get in front of hospitality F&B buyers"
+          },
+          {
+            format: "post",
+            title: "FF&E Vendors: Hospitality Renovations Are a $12B Market",
+            hook: "Every hotel lobby refresh, every clubhouse renovation — that's your next contract.",
+            description: "Stat-driven post targeting FF&E vendors (furniture, fixtures, equipment). Private clubs and hotels are constantly renovating, refreshing, and upgrading. But they struggle to find specialized vendors. Execufy puts FF&E vendors directly in front of decision-makers running these projects.",
+            cta: "List your FF&E catalog on Execufy"
+          },
+          {
+            format: "carousel",
+            title: "Staffing Agencies: The Hospitality Talent Crisis Is Your Opportunity",
+            hook: "Hotels and clubs can't find staff. You can. Let them find YOU.",
+            slides: [
+              "Hook: Hotels and clubs can't find staff. You can. Let them find you.",
+              "The reality: Hospitality turnover is 73%. Clubs and hotels are desperate.",
+              "The gap: Most staffing agencies focus on corporate. Hospitality is underserved.",
+              "Execufy's job board: Orgs post roles, but they also need staffing partners",
+              "Your listing: Temp, permanent, executive search — all in one profile",
+              "The advantage: When a club needs 20 servers for a gala, they find YOU first",
+              "Plus: Respond to staffing RFPs directly through the platform",
+              "CTA: List your staffing agency on Execufy"
+            ],
+            cta: "Connect with hospitality orgs hiring now"
+          },
+          {
+            format: "post",
+            title: "Tech & AV Vendors: Clubs Are Finally Going Digital",
+            hook: "POS upgrades, member apps, AV for events — hospitality tech spend is booming.",
+            description: "Post targeting technology and AV vendors. Private clubs are modernizing fast: new POS systems, member communication platforms, event AV, security systems, wifi infrastructure. But they don't know where to find specialized hospitality tech vendors. Execufy gives you a direct line to these buyers.",
+            cta: "List your tech solutions on Execufy"
+          },
+          {
+            format: "carousel",
+            title: "Maintenance & Grounds Vendors: Every Club Has a Course, a Pool, and a Problem",
+            hook: "Turf management, HVAC, landscaping, pool maintenance — clubs outsource all of it.",
+            slides: [
+              "Hook: Turf management, HVAC, landscaping, pool maintenance — clubs outsource all of it.",
+              "The market: 4,500+ private clubs in the US alone, each with extensive grounds",
+              "What they need: Reliable, specialized maintenance partners",
+              "What they hate: Calling around for quotes every time something breaks",
+              "Execufy solution: Your full service catalog, visible to every club on the platform",
+              "RFP alerts: Get notified when a club needs exactly what you offer",
+              "Build a reputation: Ratings and reviews from verified hospitality clients",
+              "CTA: List your maintenance services on Execufy"
+            ],
+            cta: "Get found by clubs and resorts"
+          },
+          {
+            format: "infographic",
+            title: "9 Vendor Categories. 50 Founding Spots. One Hospitality Marketplace.",
+            hook: "Is your category still open?",
+            description: "Visual grid of all 9 vendor categories with icons and descriptions: F&B, FF&E, Tech & AV, Staffing & HR, Maintenance & Grounds, Uniforms & Apparel, Marketing & Print, Finance & Insurance, Consulting & Design. Show spots remaining per category (create urgency). Bottom: 'Apply for your category before it fills up.'",
+            cta: "Check if your category has spots open"
+          }
+        ]
+      },
+      {
+        category: "Vendor Education & Value",
+        ideas: [
+          {
+            format: "carousel",
+            title: "How to Win an RFP from a Private Club (Step by Step)",
+            hook: "Club procurement isn't like corporate procurement. Here's what actually works.",
+            slides: [
+              "Hook: Club procurement isn't like corporate procurement. Here's what works.",
+              "Step 1: Understand their world — clubs serve members, not shareholders",
+              "Step 2: Lead with quality and relationship, not just lowest price",
+              "Step 3: Complete your full profile — clubs check everything before shortlisting",
+              "Step 4: Respond fast — the 72-hour window matters more than you think",
+              "Step 5: Propose a site visit or demo — hospitality is high-touch",
+              "Step 6: Reference other club clients if you have them — social proof wins",
+              "Step 7: Follow up with a personal note, not a template",
+              "Vendors who treat clubs like partners (not transactions) win repeat business.",
+              "CTA: Start responding to club RFPs on Execufy"
+            ],
+            cta: "Get your first club RFP on Execufy"
+          },
+          {
+            format: "post",
+            title: "Your Best Marketing Is a 5-Star Review from a Club GM",
+            hook: "One great review from a General Manager is worth more than 100 ads.",
+            description: "Post about the power of verified reviews in hospitality. When a club GM rates you 5 stars on Execufy, every other club on the platform sees it. That review becomes your most powerful sales tool. Position ratings and reviews (coming in Growth tier) as the reason to get in early and deliver exceptional work.",
+            cta: "Start building your reputation on Execufy"
+          },
+          {
+            format: "carousel",
+            title: "The Vendor Event Strategy: Teach, Don't Sell",
+            hook: "The vendors winning the most contracts aren't pitching. They're educating.",
+            slides: [
+              "Hook: The vendors winning the most contracts aren't pitching. They're educating.",
+              "Why education works: Club GMs are busy. They don't want a sales deck.",
+              "What they DO want: 'Help me understand this category better.'",
+              "Example: An F&B vendor hosts 'Wine Program Trends for Private Clubs'",
+              "Example: An HVAC vendor hosts 'Preventing Equipment Failures Before Peak Season'",
+              "Example: A tech vendor hosts 'Member App Features Your Club Actually Needs'",
+              "The result: You become the expert. When they need to buy, you're first call.",
+              "On Execufy: Host events on-platform, build attendance, track engagement",
+              "Pilot vendors commit to 1 educational event every 90 days. That's the secret.",
+              "CTA: Host your first event on Execufy"
+            ],
+            cta: "Start educating hospitality buyers"
+          },
+          {
+            format: "reel",
+            title: "What Happens When You Complete Your Vendor Profile on Execufy",
+            hook: "Full catalog. Best pricing. Professional media. Watch what happens next.",
+            description: "Satisfying reel showing a vendor completing their profile step by step: uploading product photos, adding pricing, writing service descriptions, hitting 'Publish.' Then: RFP notification pops up. Then another. Then a club GM views their profile. End: 'Complete profiles get found. Incomplete profiles get skipped.'",
+            cta: "Complete your vendor profile today"
+          },
+          {
+            format: "infographic",
+            title: "The Vendor Onboarding Checklist for Execufy",
+            hook: "Get listed in under an hour. Here's everything you need.",
+            description: "Visual checklist: Company info & logo, Service/product categories, Full catalog with specs & pricing, Media assets (photos, videos), Company certifications & credentials, Delivery areas & logistics, Pricing commitment acknowledgment, First event scheduled. Show completion percentage impact on visibility. '100% profiles get 5x more views.'",
+            cta: "Start your vendor onboarding"
+          }
+        ]
+      },
+      {
+        category: "Social Proof & FOMO",
+        ideas: [
+          {
+            format: "post",
+            title: "37 of 50 Founding Vendor Spots Are Still Available",
+            hook: "We launched 2 weeks ago. 13 vendors are already in. Your category might still be open.",
+            description: "Urgency/scarcity post. Update the numbers as spots fill. Show which categories are filling fastest. Create genuine FOMO for vendors considering applying. Keep updating this post format weekly as spots decrease.",
+            cta: "Check availability in your category"
+          },
+          {
+            format: "carousel",
+            title: "Why These Vendors Said Yes to Execufy (In Their Own Words)",
+            hook: "We asked our founding vendors why they joined. Their answers might surprise you.",
+            slides: [
+              "Hook: We asked our founding vendors why they joined. Their answers might surprise you.",
+              "'I was tired of competing solely on price. Execufy lets me compete on value.' — F&B Vendor",
+              "'Direct access to club GMs? That used to take months of networking.' — Tech Vendor",
+              "'The event hosting alone is worth it. I built more trust in one webinar than a year of cold emails.' — Consulting Firm",
+              "'No rebate games. Just honest pricing and real relationships.' — FF&E Supplier",
+              "'12 months free to prove myself to the hospitality market? No-brainer.' — Staffing Agency",
+              "These vendors saw the future. They moved first.",
+              "CTA: Join them. Apply for your founding spot."
+            ],
+            cta: "Apply for a founding vendor spot"
           },
           {
             format: "story",
-            title: "Quick Poll: What's Your Biggest Challenge as a Vendor?",
-            hook: "We asked 200 vendors. The #1 answer surprised us.",
-            description: "Interactive story with poll sticker. Options: Finding new clients / Getting paid on time / Standing out from competition / Managing quotes & proposals. Follow up with Execufy solving the top answer.",
-            cta: "Execufy solves all four. Link in bio."
+            title: "Poll: What's Your Biggest Challenge Selling to Hospitality?",
+            hook: "We asked vendors. The #1 answer changed how we built the platform.",
+            description: "Interactive story poll. Options: Finding decision-makers / Competing on price alone / Slow procurement cycles / No industry-specific marketplace. Follow-up story reveals how Execufy solves each one. Drive engagement and identify pain points for retargeting.",
+            cta: "Execufy was built to solve all four"
           },
           {
             format: "reel",
-            title: "What Procurement Managers Actually Look For in Vendors",
-            hook: "Hint: it's not just the lowest price.",
-            description: "Talking head or text-overlay reel. Quick cuts revealing: 1) Response time 2) Verified credentials 3) Past ratings 4) Profile completeness 5) Portfolio quality. End: 'Nail all 5 with your Execufy profile.'",
-            cta: "Optimise your vendor profile today"
-          }
-        ]
-      },
-      {
-        category: "Industry-Specific",
-        ideas: [
-          {
-            format: "carousel",
-            title: "Construction Vendors: Here's How to Win More Tenders",
-            hook: "The construction industry is moving digital. Are you?",
-            slides: [
-              "Hook: The construction industry is moving digital. Are you?",
-              "The old way: Paper tenders, word-of-mouth, waiting by the phone",
-              "The new way: Digital profiles, instant RFP matching, online bidding",
-              "What construction orgs want: BEE certs, safety records, portfolio",
-              "How Execufy matches you to the right projects",
-              "Real stat: Vendors with complete profiles get 5x more views",
-              "CTA: Build your construction vendor profile now"
-            ],
-            cta: "Join Execufy's construction marketplace"
+            title: "We Built a Marketplace That Doesn't Exist Yet in Hospitality",
+            hook: "Hotels use OpenTable. Airlines use Sabre. What do hospitality vendors use? Nothing. Until now.",
+            description: "Founder-style talking head or cinematic reel. Make the case that hospitality procurement has been stuck in the dark ages: phone calls, email chains, word-of-mouth vendor recommendations. Every other industry has a purpose-built marketplace. Execufy is hospitality's.",
+            cta: "Be part of what's next"
           },
           {
             format: "post",
-            title: "Catering Vendors: Your Next Corporate Contract Is Waiting",
-            hook: "Corporate catering is a R2.1B industry. Get your slice.",
-            description: "Visually rich post targeting catering vendors. Stats about corporate catering spend + how Execufy connects caterers with orgs running events, conferences, and daily catering needs.",
-            cta: "List your catering business on Execufy"
-          },
-          {
-            format: "carousel",
-            title: "IT Service Providers: Stop Competing on Price Alone",
-            hook: "When every vendor looks the same, the cheapest one wins. Change that.",
-            slides: [
-              "Hook: When every vendor looks the same, the cheapest one wins",
-              "The problem: IT services are commoditised",
-              "The fix: Differentiate with verified skills + case studies",
-              "How Execufy helps: Rich profiles with portfolio & certifications",
-              "Smart matching: Get invited to RFPs that fit YOUR speciality",
-              "Bonus: Ratings from past clients build your moat",
-              "CTA: Stand out from the crowd on Execufy"
-            ],
-            cta: "Create your IT vendor profile"
-          },
-          {
-            format: "infographic",
-            title: "Top 5 Industries Hiring Vendors on Execufy Right Now",
-            hook: "Is your industry on the list?",
-            description: "Visual ranking of top industries actively procuring on the platform. Include: Construction, IT/Tech, Catering & Events, Cleaning & Facilities, Professional Services. Show volume indicators.",
-            cta: "Find opportunities in your industry"
-          },
-          {
-            format: "reel",
-            title: "Day in the Life of an Execufy Vendor",
-            hook: "Morning coffee, 3 new RFP invites, 1 contract signed by lunch.",
-            description: "Aesthetic day-in-the-life reel. Show a vendor checking their Execufy dashboard, reviewing opportunities, submitting a quote, getting a contract notification. Aspirational but realistic.",
-            cta: "Make this your daily routine"
-          }
-        ]
-      },
-      {
-        category: "Education & Value",
-        ideas: [
-          {
-            format: "carousel",
-            title: "Procurement 101: What Every Vendor Should Know",
-            hook: "Understanding procurement = winning more contracts.",
-            slides: [
-              "Hook: Understanding procurement = winning more contracts",
-              "What is procurement? (Simple definition for vendors)",
-              "The procurement cycle: Need > RFP > Evaluate > Award > Deliver",
-              "Where vendors fit in: You're invited at the RFP stage",
-              "How to stand out: Complete profile + fast response + competitive pricing",
-              "Common mistakes: Incomplete profiles, slow responses, no portfolio",
-              "CTA: Master procurement on Execufy"
-            ],
-            cta: "Learn more and join Execufy"
-          },
-          {
-            format: "post",
-            title: "The #1 Reason Vendors Lose Contracts (It's Not Price)",
-            hook: "It's not about being the cheapest. It's about being the readiest.",
-            description: "Myth-busting post. Reveal that incomplete profiles, slow response times, and lack of verified credentials lose more contracts than price. Position Execufy as the fix.",
-            cta: "Get contract-ready on Execufy"
-          },
-          {
-            format: "carousel",
-            title: "How to Write a Winning RFP Response (Step by Step)",
-            hook: "The vendors who win aren't lucky. They're prepared.",
-            slides: [
-              "Hook: The vendors who win aren't lucky. They're prepared.",
-              "Step 1: Read the FULL brief (most vendors skim)",
-              "Step 2: Address every requirement specifically",
-              "Step 3: Lead with relevant experience & case studies",
-              "Step 4: Be transparent on pricing (no hidden costs)",
-              "Step 5: Submit early (shows professionalism)",
-              "Step 6: Follow up with a brief thank-you note",
-              "CTA: Practice on real RFPs. Join Execufy."
-            ],
-            cta: "Start responding to RFPs on Execufy"
-          },
-          {
-            format: "infographic",
-            title: "Vendor Profile Checklist: Score 100% Before You Go Live",
-            hook: "An incomplete profile is an invisible profile.",
-            description: "Visual checklist infographic. Items: Business name & logo, Service categories, Location & delivery areas, BEE certificate, Company registration, Portfolio (3+ items), Pricing guidelines, Contact details. Show percentage completion impact on visibility.",
-            cta: "Complete your profile on Execufy"
-          },
-          {
-            format: "story",
-            title: "True or False: Vendor Myths Busted",
-            hook: "Think you need connections to win contracts? Think again.",
-            description: "Series of story slides with True/False quiz stickers. Myths: 'You need to know someone' (False), 'Lowest price always wins' (False), 'Small vendors can't compete' (False), 'Digital profiles don't matter' (False). Each reveal links back to Execufy.",
-            cta: "Break the myths. Join Execufy."
+            title: "Your Competitors Are Getting Direct RFP Access to 10 Pilot Clubs",
+            hook: "While you're cold-calling, they're getting invited to bid. That's the difference.",
+            description: "Competitive pressure post. The founding vendors on Execufy aren't just getting a listing — they're getting direct access to the platform's pilot clubs. Those clubs are sending real RFPs, making real purchasing decisions. Every week you're not on the platform is a week your competitor is building relationships you're missing.",
+            cta: "Don't let them get there first"
           }
         ]
       }
     ];
 
+    // ==========================================
+    // ORG CONTENT IDEAS — Private Clubs, Hotels, Resorts
+    // ==========================================
+
     const orgThemes = [
       {
-        category: "Efficiency & Cost",
+        category: "Pilot Program & Founding Access",
         ideas: [
           {
             format: "carousel",
-            title: "How Smart Organisations Cut Procurement Costs by 35%",
-            hook: "Your procurement process is bleeding money. Here's the fix.",
+            title: "10 Founding Clubs. Lifetime Free Access. Here's What We're Building.",
+            hook: "We're looking for 10 hospitality organizations to help us build the platform that should have existed years ago.",
             slides: [
-              "Hook: Your procurement process is bleeding money. Here's the fix.",
-              "The hidden cost: Manual vendor sourcing = 40+ hours/month",
-              "The hidden cost: Rogue spending from unvetted vendors",
-              "The hidden cost: Missed bulk-buy opportunities",
-              "Fix 1: Centralised vendor database (all vetted, all rated)",
-              "Fix 2: Automated RFP distribution to matched vendors",
-              "Fix 3: Compare quotes side-by-side in minutes",
-              "Result: 35% cost reduction on average",
-              "CTA: See Execufy in action"
+              "Hook: We're looking for 10 hospitality organizations to build this with us.",
+              "What you get: Lifetime free access to the full Execufy platform",
+              "Internal org hub for your team's day-to-day communication",
+              "Unlimited job postings — distributed across Indeed, LinkedIn, ZipRecruiter via API",
+              "Unlimited RFPs to a curated vendor marketplace (50+ hospitality vendors)",
+              "Events access — all online and in-person industry events",
+              "What we ask: Monthly 5-question feedback survey",
+              "Active usage: Post 1 job + run 1 RFP in first 90 days",
+              "Serve as a reference for future clubs (with your approval)",
+              "10 spots. Lifetime access. Build the platform with us."
             ],
-            cta: "Book a demo of Execufy"
+            cta: "Apply for founding club status"
           },
           {
             format: "post",
-            title: "Your Procurement Team Is Spending 60% of Their Time on Admin",
-            hook: "What if they could focus on strategy instead?",
-            description: "Stat-driven post highlighting the admin burden of manual procurement. Position Execufy as the tool that automates the busywork: vendor sourcing, RFP creation, quote comparison, contract management.",
-            cta: "Automate procurement with Execufy"
+            title: "This Platform Was Built Because We Listened to GMs",
+            hook: "Every feature exists because a club GM told us they needed it.",
+            description: "Origin story post. Position Execufy as built from the ground up by listening to hospitality leaders. Not a generic tool adapted for clubs — a platform designed around how GMs, COOs, and procurement managers actually work. Hiring, vendor sourcing, team communication, events — all in one place because that's what they asked for.",
+            cta: "See what GMs helped us build"
           },
           {
             format: "carousel",
-            title: "From Spreadsheets to Smart Procurement: A Migration Guide",
-            hook: "Still managing vendors in Excel? There's a better way.",
+            title: "What Founding Clubs Get (That No One Else Will)",
+            hook: "Lifetime access is earned, not purchased. Here's the full founding member deal.",
             slides: [
-              "Hook: Still managing vendors in Excel? There's a better way",
-              "The spreadsheet trap: Version control nightmares",
-              "The spreadsheet trap: No real-time vendor data",
-              "The spreadsheet trap: Zero audit trail",
-              "Step 1: Import your vendor list to Execufy",
-              "Step 2: Set up automated RFP workflows",
-              "Step 3: Track everything in one dashboard",
-              "Result: Complete visibility + compliance + speed",
-              "CTA: Migrate in under a day. Try Execufy."
+              "Hook: Lifetime access is earned, not purchased. Here's the deal.",
+              "Full platform access — every feature, current and future, forever",
+              "Founding member status — you shaped this platform, and we'll show it",
+              "Priority onboarding — white-glove setup in your first week",
+              "Roadmap input — founding clubs vote on what we build next",
+              "Industry network — connect with other hospitality leaders on the platform",
+              "What we need from you: honest feedback, active usage, willingness to be a reference",
+              "This isn't a beta test. It's a partnership.",
+              "CTA: Apply for 1 of 10 founding club spots"
             ],
-            cta: "Start your migration to Execufy"
+            cta: "Apply for founding club access"
           },
           {
             format: "reel",
-            title: "Procurement Manager's Monday: Before vs After Execufy",
-            hook: "Monday morning used to mean inbox chaos. Not anymore.",
-            description: "Split-screen reel. Left: frantic spreadsheet scrolling, email chaos, phone calls, paper files. Right: calm dashboard overview, automated alerts, one-click approvals, coffee in hand. Text: 'Execufy changed Mondays.'",
-            cta: "Transform your procurement workflow"
+            title: "POV: You're a GM Who Just Got Lifetime Access to Execufy",
+            hook: "Job board, vendor marketplace, team hub, events — all in one place. And you never pay a cent.",
+            description: "Day-in-the-life reel from a GM's perspective. Morning: check team hub for updates. 10am: post a sous chef role that auto-distributes to Indeed + LinkedIn. Noon: send an RFP to 5 F&B vendors, get quotes by EOD. 3pm: register team for an industry webinar. All from one platform. End: 'This is Execufy. 10 founding spots left.'",
+            cta: "Get lifetime access as a founding club"
           },
           {
             format: "infographic",
-            title: "The True Cost of Manual Procurement (Per Year)",
-            hook: "It's more than you think. Way more.",
-            description: "Visual breakdown infographic. Categories: Staff hours wasted on sourcing, Overpayment from limited quotes, Compliance risk penalties, Missed savings from no benchmarking. Total it up. Compare with Execufy's subscription cost. Show ROI multiplier.",
-            cta: "Calculate your savings with Execufy"
+            title: "Founding Club vs. Early vs. Scale: What Each Tier Gets",
+            hook: "The earlier you join, the more you lock in.",
+            description: "3-tier comparison. Pilot (10 clubs): FREE lifetime, full access, founding status, roadmap input, feedback program. Early (10-50): $150/mo, full access, priority onboarding. Scale (50+): $250+/mo, full access, priority support, marketplace purchasing. Visual emphasis on the Pilot tier being the best deal. 'Only 10 spots at this tier.'",
+            cta: "Lock in founding club pricing"
           }
         ]
       },
       {
-        category: "Compliance & Governance",
+        category: "Procurement Pain Points",
         ideas: [
           {
             format: "carousel",
-            title: "BEE Compliance Made Easy: A Procurement Leader's Guide",
-            hook: "Non-compliance isn't just risky. It's expensive.",
+            title: "How Private Clubs Actually Procure (And Why It's Broken)",
+            hook: "Phone calls. Email threads. That one vendor the last GM liked. Sound familiar?",
             slides: [
-              "Hook: Non-compliance isn't just risky. It's expensive.",
-              "The reality: BEE procurement targets are legally mandated",
-              "The problem: Manually tracking vendor BEE status is chaos",
-              "What goes wrong: Outdated certificates, unverified claims",
-              "Execufy solution: Auto-verified BEE certificates",
-              "Execufy solution: Filter vendors by BEE level instantly",
-              "Execufy solution: Compliance reports generated in one click",
-              "CTA: Stay compliant effortlessly with Execufy"
+              "Hook: Phone calls. Email threads. That vendor the last GM liked. Sound familiar?",
+              "The reality: Most clubs source vendors through word-of-mouth and habit",
+              "Problem 1: No competitive bidding = overpaying without knowing it",
+              "Problem 2: No centralized vendor database = reinventing the wheel every time",
+              "Problem 3: Rebates obscure true costs = your P&L is fiction",
+              "Problem 4: New GM inherits old vendor relationships that may not serve them",
+              "The fix: A purpose-built marketplace with best-cost pricing upfront",
+              "Execufy: Browse vendors, send RFPs, compare quotes, see real prices",
+              "No rebates. No guesswork. Just better procurement.",
+              "CTA: See how Execufy fixes club procurement"
             ],
-            cta: "Get compliant procurement on Execufy"
+            cta: "Fix your procurement on Execufy"
           },
           {
             format: "post",
-            title: "Can Your Procurement Process Survive an Audit?",
-            hook: "If the answer isn't an instant 'yes', you have a problem.",
-            description: "Provocative question post targeting compliance officers and procurement heads. Highlight that Execufy provides full audit trails, verified vendor documents, and automated compliance checks.",
-            cta: "Audit-proof your procurement with Execufy"
+            title: "Your Club Is Overpaying for Everything. Here's Why.",
+            hook: "When was the last time you competitively bid your F&B distribution contract?",
+            description: "Provocative post for club GMs and COOs. Most clubs stick with the same vendors for years without competitive bidding. Rebates create the illusion of savings but obscure true cost. Execufy's marketplace makes competitive bidding effortless — send an RFP, get quotes from vetted hospitality vendors, compare side-by-side. See what you're actually paying.",
+            cta: "Run your first competitive RFP on Execufy"
           },
           {
             format: "carousel",
-            title: "5 Procurement Compliance Red Flags (And How to Fix Them)",
-            hook: "Auditors look for these first. Do you pass?",
+            title: "The Rebate Model Is Costing Your Club More Than You Think",
+            hook: "Rebates look like savings. They're actually a cash flow trap.",
             slides: [
-              "Hook: Auditors look for these first. Do you pass?",
-              "Red Flag 1: No centralised vendor database",
-              "Red Flag 2: Missing or expired vendor documents",
-              "Red Flag 3: No competitive bidding evidence",
-              "Red Flag 4: Unclear approval workflows",
-              "Red Flag 5: No spend tracking or reporting",
-              "The fix: All 5 solved with one platform",
-              "CTA: Fix your compliance gaps with Execufy"
+              "Hook: Rebates look like savings. They're actually a cash flow trap.",
+              "How rebates work: You overpay now, get a partial refund months later",
+              "The hidden cost: Your P&L doesn't reflect reality until the rebate hits",
+              "The hidden cost: You're making budget decisions on inflated numbers",
+              "The hidden cost: Vendor lock-in — switching means losing accumulated rebates",
+              "The alternative: Best-cost pricing at point of purchase",
+              "Your savings are visible immediately. Your P&L is real. Your cash flow is intact.",
+              "Execufy vendors commit to best-cost pricing. No rebates. No games.",
+              "CTA: See real pricing on Execufy"
             ],
-            cta: "Close your compliance gaps today"
+            cta: "Switch to best-cost procurement"
+          },
+          {
+            format: "reel",
+            title: "How Long Does It Take Your Club to Source a New Vendor?",
+            hook: "2 weeks? A month? What if it took 10 minutes?",
+            description: "Timer reel. Show the old way: email blast to colleagues asking for vendor recs, waiting for responses, Googling, calling, requesting proposals, comparing on a spreadsheet, finally deciding 3 weeks later. Then show Execufy: open marketplace, filter by category, browse verified vendors with ratings, send RFP, get quotes in 72 hours. Timer shows 10 minutes.",
+            cta: "Source vendors in minutes, not weeks"
           },
           {
             format: "infographic",
-            title: "Procurement Governance Framework (Visual Guide)",
-            hook: "Good governance = good business. Here's the framework.",
-            description: "Clean infographic showing the pillars of procurement governance: Transparency, Competition, Compliance, Accountability, Value for Money. Under each pillar, show how Execufy enables it.",
-            cta: "Build your governance framework on Execufy"
+            title: "The True Cost of 'We've Always Used That Vendor'",
+            hook: "Loyalty without competition is just overpaying with extra steps.",
+            description: "Cost breakdown infographic. Show a typical club spending: $500K/year on F&B, $200K on maintenance, $150K on staffing, $100K on tech. Then show: even a 10% savings from competitive bidding = $95K/year. Over 5 years = $475K. 'That's a renovation. A new member experience. A competitive advantage.' Bottom: 'Execufy makes competitive bidding effortless.'",
+            cta: "Start saving with Execufy"
+          }
+        ]
+      },
+      {
+        category: "Hiring & Talent",
+        ideas: [
+          {
+            format: "carousel",
+            title: "Your Club's Hiring Process Is Losing You Candidates",
+            hook: "The best hospitality talent applies to 5 jobs at once. If you're slow, you lose.",
+            slides: [
+              "Hook: The best hospitality talent applies to 5 jobs at once. If you're slow, you lose.",
+              "Reality: Hospitality turnover is 73%. You're always hiring.",
+              "Problem: Posting to Indeed, LinkedIn, and ZipRecruiter separately = time drain",
+              "Problem: No centralized application tracking for your team",
+              "Problem: Great candidates go cold while you're coordinating internally",
+              "Execufy: Post once, distribute to all major job boards via API",
+              "Execufy: Track applications in one place",
+              "Execufy: Your team sees everything in the internal org hub",
+              "One post. Every platform. Every candidate. One dashboard.",
+              "CTA: Post your first role on Execufy"
+            ],
+            cta: "Fix your hiring workflow"
+          },
+          {
+            format: "post",
+            title: "One Job Post. Every Major Platform. Zero Extra Work.",
+            hook: "Post a role on Execufy and it goes live on Indeed, LinkedIn, and ZipRecruiter automatically.",
+            description: "Clean, benefit-focused post. The number one time sink for HR in hospitality: manually posting the same role on 4-5 different job boards. Execufy's API integration means you post once and it distributes everywhere. Plus your team tracks all applications in one internal hub. Save hours every week.",
+            cta: "Post your first role on Execufy"
+          },
+          {
+            format: "carousel",
+            title: "Why the Best Clubs Treat Hiring Like Marketing",
+            hook: "Your job post is an ad for your club. Most clubs write it like a legal document.",
+            slides: [
+              "Hook: Your job post is an ad. Most clubs write it like a legal document.",
+              "Mistake 1: Leading with requirements instead of the opportunity",
+              "Fix: Start with what they'll experience — the club, the team, the growth",
+              "Mistake 2: Hiding compensation",
+              "Fix: Salary ranges attract 3x more applicants. Transparency wins.",
+              "Mistake 3: Generic 'prestigious club seeks...' language",
+              "Fix: Show your culture. Real team photos. Member testimonials.",
+              "Mistake 4: 15 requirements for an entry-level role",
+              "Fix: List 5 must-haves. Trust potential.",
+              "Post smarter on Execufy — reach every major job board with one click"
+            ],
+            cta: "Write better job posts on Execufy"
+          },
+          {
+            format: "reel",
+            title: "POV: Your Club Just Posted a Chef Role on Execufy",
+            hook: "One click. Indeed. LinkedIn. ZipRecruiter. 47 applicants by Friday.",
+            description: "Quick, satisfying reel. Show: typing up the role in Execufy's clean interface, hitting 'Post', then a cascade of platform logos (Indeed, LinkedIn, ZipRecruiter) appearing as the job goes live. Cut to: application counter ticking up. Friday: reviewing candidates as a team in the org hub. End: 'This is hiring on Execufy.'",
+            cta: "Post your first role for free"
+          },
+          {
+            format: "infographic",
+            title: "The Hospitality Hiring Crisis by the Numbers",
+            hook: "73% turnover. 3.5 weeks average time-to-hire. Here's how to beat both.",
+            description: "Stats-driven infographic: 73% annual turnover in hospitality. Average cost per hire: $4,700. Average time to fill: 3.5 weeks. Revenue lost per unfilled role per week: varies by position. Then show Execufy's impact: multi-platform distribution = wider reach = faster fills. Centralized tracking = faster decisions. Bottom: 'Every day a role is empty costs your club money.'",
+            cta: "Hire faster on Execufy"
+          }
+        ]
+      },
+      {
+        category: "Platform & Community Value",
+        ideas: [
+          {
+            format: "carousel",
+            title: "One Platform for Everything Your Club Needs to Operate",
+            hook: "Hiring on Indeed. Vendors on email. Team chat on WhatsApp. Events on Eventbrite. Why?",
+            slides: [
+              "Hook: Hiring on Indeed. Vendors on email. Team chat on WhatsApp. Why?",
+              "The hospitality tooling problem: 5+ disconnected tools for daily operations",
+              "Your GM uses one system. Your chef uses another. HR uses a third.",
+              "Execufy brings it all together in one hospitality-native platform:",
+              "Internal org hub — your team's private workspace",
+              "Job board — post once, distribute everywhere",
+              "Vendor marketplace — browse, RFP, compare, buy",
+              "Events — discover and host industry events",
+              "Industry network — connect with other hospitality leaders (coming soon)",
+              "CTA: One login. One platform. Everything your club needs."
+            ],
+            cta: "See the full Execufy platform"
+          },
+          {
+            format: "post",
+            title: "Execufy Isn't Another Generic SaaS Tool. It's Built for Hospitality.",
+            hook: "We didn't adapt a corporate product for clubs. We built one from scratch.",
+            description: "Differentiation post. Call out the frustration of using tools designed for corporate offices and trying to make them work for a country club or resort. Execufy was purpose-built: the job board understands hospitality roles, the vendor marketplace has hospitality-specific categories, the org hub is designed for how club teams actually communicate.",
+            cta: "Try the platform built for your world"
+          },
+          {
+            format: "carousel",
+            title: "What a Cross-Club Industry Network Looks Like (And Why It Matters)",
+            hook: "Imagine 200 club GMs sharing best practices, vendor recommendations, and pricing benchmarks.",
+            slides: [
+              "Hook: Imagine 200 club GMs sharing best practices and vendor recommendations.",
+              "Today: You learn from conferences once a year (if you go)",
+              "Today: You call the 3 GMs you know when you have a question",
+              "Today: Benchmarking is guesswork",
+              "On Execufy: A professional network connecting hospitality leaders",
+              "Share: What worked, what didn't, what vendors delivered",
+              "Ask: How are other clubs handling [staffing / pricing / tech / events]?",
+              "Benchmark: See how your spending and operations compare",
+              "This isn't LinkedIn. It's a private network for hospitality operators.",
+              "CTA: Join the network that understands your world"
+            ],
+            cta: "Join the Execufy hospitality network"
+          },
+          {
+            format: "reel",
+            title: "What If Every Club GM Had a Private Network to Learn From?",
+            hook: "No noise. No recruiters. Just hospitality leaders helping each other.",
+            description: "Aspirational reel showing: a GM asking 'How are you all handling holiday staffing this year?' and getting 15 replies from other GMs. Another asking for vendor recommendations and getting vetted answers. Another sharing a win. Quiet, professional, useful. End: 'This is the Execufy industry network. Coming soon.'",
+            cta: "Get early access to the network"
+          },
+          {
+            format: "infographic",
+            title: "Everything Your Club Gets on Execufy (The Full Feature Map)",
+            hook: "One platform. Every operational tool. Here's the complete picture.",
+            description: "Visual feature map organized by category. LIVE: Internal org hub, Unlimited job postings (multi-platform distribution), Unlimited RFPs, Events access. ROADMAP: Cross-club industry network, AI-powered resource hub (benchmarks, best practices), Marketplace purchasing, Analytics. Show each with live/coming soon badges. 'Founding clubs get it all — current and future — for free.'",
+            cta: "Get lifetime access as a founding club"
+          }
+        ]
+      },
+      {
+        category: "Decision-Maker Targeting",
+        ideas: [
+          {
+            format: "carousel",
+            title: "Dear GM: Your Club Deserves Better Tools",
+            hook: "You manage a multi-million dollar operation with tools built for startups and cubicles.",
+            slides: [
+              "Hook: You manage a multi-million dollar operation with tools built for cubicles.",
+              "You juggle: Hiring, vendor management, member experience, events, budgets",
+              "Your tools: A mix of spreadsheets, email, and consumer apps",
+              "The disconnect: No tool understands hospitality operations",
+              "What you need: A platform that speaks your language",
+              "One that knows an F&B vendor isn't the same as an IT consultant",
+              "One that knows club hiring isn't corporate recruiting",
+              "One that gives you procurement, hiring, and communication in one place",
+              "That's Execufy. Built by people who understand your world.",
+              "CTA: See why GMs are switching to Execufy"
+            ],
+            cta: "Book a walkthrough with our team"
+          },
+          {
+            format: "post",
+            title: "For COOs Who Are Tired of Duct-Taping Operations Together",
+            hook: "If your operational stack is held together by email and hope, there's a better way.",
+            description: "Empathy-driven post targeting COOs. Acknowledge the reality: hospitality operations are complex, and most clubs are running on disconnected tools. Execufy isn't another tool to add — it's the one that replaces the duct tape. Hiring, procurement, team communication, vendor management — consolidated.",
+            cta: "See Execufy in action"
+          },
+          {
+            format: "carousel",
+            title: "The Business Case for Execufy (Show This to Your Board)",
+            hook: "Need to justify the investment? Here are the numbers that matter.",
+            slides: [
+              "Hook: Need to justify it to your board? Here are the numbers.",
+              "Time saved: 15-20 hours/month on vendor sourcing alone",
+              "Cost saved: 10-15% on procurement through competitive bidding",
+              "Hiring speed: 40% faster with multi-platform job distribution",
+              "Compliance: Full audit trail on every RFP and vendor interaction",
+              "Risk reduction: Verified vendors with ratings replace word-of-mouth gambles",
+              "For founding clubs: All of this for $0/month. Lifetime.",
+              "The only cost: 5 minutes/month for a feedback survey + active usage",
+              "ROI is immediate. Risk is zero.",
+              "CTA: Apply for founding club status"
+            ],
+            cta: "Build your business case with Execufy"
+          },
+          {
+            format: "reel",
+            title: "A Hotel GM's First Week on Execufy",
+            hook: "Day 1: Setup. Day 3: First hire posted. Day 5: First RFP sent. Day 7: First quote received.",
+            description: "Week-in-review reel showing a hotel GM's onboarding journey. Day 1: White-glove setup, team invited to org hub. Day 3: First role posted, auto-distributed to job boards. Day 5: Browsed vendor marketplace, sent first RFP to 3 maintenance vendors. Day 7: Received and compared quotes. End: 'One week. Already running better.'",
+            cta: "Start your first week on Execufy"
           },
           {
             format: "story",
-            title: "Quick Check: Is Your Vendor Database Compliant?",
-            hook: "3 questions that reveal the truth about your vendor management.",
-            description: "Interactive story series. Q1: Are all vendor BEE certificates current? Q2: Can you produce a full audit trail in 5 minutes? Q3: Do you have competitive quotes for every purchase? Each 'No' reveals a risk. Final slide: Execufy solves all three.",
-            cta: "Fix it with Execufy"
-          }
-        ]
-      },
-      {
-        category: "Talent & Hiring",
-        ideas: [
-          {
-            format: "carousel",
-            title: "Why Top Companies Are Using Execufy for Hiring AND Procurement",
-            hook: "One platform. Two of your biggest operational challenges. Solved.",
-            slides: [
-              "Hook: One platform. Two of your biggest operational challenges.",
-              "Challenge 1: Finding the right talent, fast",
-              "Challenge 2: Sourcing the right vendors, affordably",
-              "Old way: Separate systems, double the admin",
-              "Execufy way: Unified platform for jobs + procurement",
-              "Benefit: Single vendor/talent database",
-              "Benefit: Consistent governance across both",
-              "Benefit: One dashboard, full visibility",
-              "CTA: Consolidate with Execufy"
-            ],
-            cta: "See how Execufy handles both"
-          },
-          {
-            format: "post",
-            title: "Your Next Great Hire Is Already Looking. Are You Visible?",
-            hook: "In a talent-short market, employer brand is everything.",
-            description: "Post targeting HR and org leaders. Message: the best candidates research companies before applying. Your presence on a modern platform signals you're forward-thinking. Execufy puts your org in front of top talent.",
-            cta: "Build your employer brand on Execufy"
-          },
-          {
-            format: "carousel",
-            title: "How to Write Job Posts That Actually Attract A-Players",
-            hook: "Your job post is an ad. Most companies write it like a legal document.",
-            slides: [
-              "Hook: Your job post is an ad. Most companies write it like a legal doc.",
-              "Mistake 1: Leading with requirements instead of impact",
-              "Fix: Start with what they'll BUILD, not what they need",
-              "Mistake 2: Hiding compensation (top talent scrolls past)",
-              "Fix: Be transparent. Salary ranges attract 3x more applicants",
-              "Mistake 3: Generic company description",
-              "Fix: Show culture, mission, real team photos",
-              "Mistake 4: Too many requirements",
-              "Fix: List must-haves only. Trust potential.",
-              "CTA: Post smarter jobs on Execufy"
-            ],
-            cta: "Create a job post on Execufy"
-          },
-          {
-            format: "reel",
-            title: "POV: You're an HR Manager Who Just Discovered Execufy",
-            hook: "Wait... I can manage hiring AND vendors in one place?",
-            description: "Relatable reaction reel. Show HR manager discovering they can post jobs, manage vendors, track procurement, and run compliance reports all in one platform. Genuine 'mind blown' moment. Light, fun tone.",
-            cta: "Try Execufy for your org"
-          },
-          {
-            format: "infographic",
-            title: "The Cost of a Bad Hire vs The Cost of Good Tools",
-            hook: "A bad hire costs 3x their salary. Prevention costs a fraction.",
-            description: "Comparative infographic. Bad hire cost breakdown: recruitment, training, lost productivity, rehiring. vs. Execufy subscription cost showing ROI of better candidate matching and vetting tools.",
-            cta: "Invest in better hiring with Execufy"
-          }
-        ]
-      },
-      {
-        category: "Digital Transformation",
-        ideas: [
-          {
-            format: "carousel",
-            title: "Digital Procurement in 2026: What Leading Orgs Are Doing",
-            hook: "If your procurement is still manual, you're 5 years behind.",
-            slides: [
-              "Hook: If your procurement is still manual, you're 5 years behind.",
-              "Trend 1: AI-powered vendor matching",
-              "Trend 2: Automated compliance checking",
-              "Trend 3: Real-time spend analytics",
-              "Trend 4: Mobile-first procurement workflows",
-              "Trend 5: Integrated vendor + talent platforms",
-              "Where Execufy fits: All 5 trends, one platform",
-              "CTA: Future-proof your procurement with Execufy"
-            ],
-            cta: "Join the digital procurement revolution"
-          },
-          {
-            format: "post",
-            title: "Paper-Based Procurement Is Costing You More Than You Think",
-            hook: "Every paper form is a bottleneck waiting to happen.",
-            description: "Hard-hitting post about the inefficiency of paper and manual procurement. Stats on processing time, error rates, and lost documents. Position Execufy as the modern alternative.",
-            cta: "Go digital with Execufy"
-          },
-          {
-            format: "carousel",
-            title: "How to Get Buy-In for Digital Procurement (From the C-Suite)",
-            hook: "The tech is ready. The budget is there. The blocker? Internal buy-in.",
-            slides: [
-              "Hook: The blocker isn't tech or budget. It's internal buy-in.",
-              "Who you need to convince: CFO, COO, Compliance Head",
-              "For the CFO: Show cost savings (35% average reduction)",
-              "For the COO: Show time savings (60% less admin)",
-              "For Compliance: Show audit-readiness (one-click reports)",
-              "The killer argument: ROI within 3 months",
-              "How to pitch it: Start with a pilot department",
-              "CTA: We'll help you build the business case"
-            ],
-            cta: "Get a custom ROI report from Execufy"
-          },
-          {
-            format: "reel",
-            title: "2020 vs 2026: How Procurement Has Changed",
-            hook: "In 2020 we faxed RFPs. In 2026... well, watch this.",
-            description: "Fun before/after reel. 2020: fax machines, filing cabinets, manual spreadsheets, phone tag. 2026: dashboard views, mobile approvals, AI matching, real-time tracking. Nostalgic but forward-looking tone.",
-            cta: "Welcome to modern procurement"
-          },
-          {
-            format: "infographic",
-            title: "The Digital Procurement Maturity Model",
-            hook: "Where does your org sit? Level 1 or Level 5?",
-            description: "5-level maturity model infographic. Level 1: Paper-based. Level 2: Basic spreadsheets. Level 3: Single-purpose tools. Level 4: Integrated platform. Level 5: AI-powered, fully automated. Execufy positions at Level 4-5.",
-            cta: "Level up with Execufy"
+            title: "Quick Poll: What's Eating Most of Your Time as a GM?",
+            hook: "Hiring? Vendor management? Member complaints? Budget reviews?",
+            description: "Interactive story with poll sticker targeting club GMs and hotel managers. Options: Hiring & staffing / Vendor sourcing / Budget & finance / Member experience. Follow up with how Execufy addresses the top-voted pain point. Drive DM conversations with engaged responders.",
+            cta: "Execufy handles the first two. You handle the rest."
           }
         ]
       }
@@ -1057,7 +1310,6 @@
       loading.classList.add('active');
       list.style.display = 'none';
 
-      // Brief delay for UX feel
       setTimeout(() => {
         allIdeas[channel] = generateIdeas(channel);
         loading.classList.remove('active');
@@ -1073,8 +1325,8 @@
     }
 
     function clearChannel(channel) {
-      allIdeas[channel] = [];
       allIdeas[channel].forEach(i => selectedIds.delete(i.id));
+      allIdeas[channel] = [];
       renderIdeas(channel);
       updateCount();
     }
@@ -1094,7 +1346,6 @@
         return;
       }
 
-      // Canva Bulk Create CSV format
       const rows = [['Title', 'Hook', 'Format', 'Channel', 'Category', 'CTA', 'Slide 1', 'Slide 2', 'Slide 3', 'Slide 4', 'Slide 5', 'Slide 6', 'Slide 7', 'Slide 8', 'Slide 9', 'Slide 10', 'Description']];
 
       ideas.forEach(idea => {
@@ -1106,7 +1357,6 @@
           idea.category,
           idea.cta,
         ];
-        // Add slides (pad to 10)
         for (let i = 0; i < 10; i++) {
           row.push(idea.slides ? (idea.slides[i] || '') : '');
         }
