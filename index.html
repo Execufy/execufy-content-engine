@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Execufy Content Engine</title>
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --surface: #12121a;
+      --surface-2: #1a1a26;
+      --border: #2a2a3a;
+      --text: #e8e8f0;
+      --text-muted: #8888a0;
+      --accent: #6c5ce7;
+      --accent-light: #a29bfe;
+      --vendor: #00b894;
+      --vendor-light: #55efc4;
+      --org: #0984e3;
+      --org-light: #74b9ff;
+      --danger: #d63031;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .header {
+      padding: 24px 32px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .header h1 {
+      font-size: 24px;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--accent-light), var(--vendor-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .header .subtitle {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-top: 2px;
+    }
+
+    .controls {
+      padding: 24px 32px;
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      align-items: flex-end;
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .control-group label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    select, input, textarea {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    select:focus, input:focus, textarea:focus {
+      border-color: var(--accent);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 60px;
+      width: 100%;
+    }
+
+    button {
+      padding: 10px 20px;
+      border-radius: 8px;
+      border: none;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: white;
+    }
+    .btn-primary:hover { background: var(--accent-light); color: var(--bg); }
+
+    .btn-vendor {
+      background: var(--vendor);
+      color: white;
+    }
+    .btn-vendor:hover { background: var(--vendor-light); color: var(--bg); }
+
+    .btn-org {
+      background: var(--org);
+      color: white;
+    }
+    .btn-org:hover { background: var(--org-light); color: var(--bg); }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent-light); }
+
+    .btn-danger {
+      background: transparent;
+      border: 1px solid var(--danger);
+      color: var(--danger);
+    }
+
+    .main {
+      padding: 0 32px 32px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    @media (max-width: 900px) {
+      .main { grid-template-columns: 1fr; }
+    }
+
+    .channel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .channel-header {
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .channel-header h2 {
+      font-size: 16px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-weight: 700;
+    }
+
+    .badge-vendor { background: rgba(0,184,148,0.15); color: var(--vendor-light); }
+    .badge-org { background: rgba(9,132,227,0.15); color: var(--org-light); }
+
+    .ideas-list {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 600px;
+      overflow-y: auto;
+    }
+
+    .idea-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: all 0.2s;
+      position: relative;
+    }
+
+    .idea-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .idea-card.selected { border-color: var(--accent); background: rgba(108,92,231,0.08); }
+
+    .idea-card .format-tag {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .format-carousel { background: rgba(253,203,110,0.15); color: #fdcb6e; }
+    .format-post { background: rgba(162,155,254,0.15); color: #a29bfe; }
+    .format-reel { background: rgba(255,118,117,0.15); color: #ff7675; }
+    .format-story { background: rgba(85,239,196,0.15); color: #55efc4; }
+    .format-infographic { background: rgba(116,185,255,0.15); color: #74b9ff; }
+
+    .idea-card h4 {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .idea-card p {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .idea-card .slides {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    .idea-card .slides ol {
+      padding-left: 18px;
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.8;
+    }
+
+    .idea-card .hook {
+      font-size: 12px;
+      color: var(--accent-light);
+      font-style: italic;
+      margin-top: 4px;
+    }
+
+    .idea-card .cta {
+      font-size: 11px;
+      color: var(--vendor-light);
+      margin-top: 6px;
+      font-weight: 600;
+    }
+
+    .idea-card .select-check {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      transition: all 0.2s;
+    }
+
+    .idea-card.selected .select-check {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .export-bar {
+      padding: 16px 32px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      bottom: 0;
+      background: var(--bg);
+    }
+
+    .export-bar .count {
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .export-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .empty-state {
+      padding: 40px 20px;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    .empty-state p { font-size: 14px; }
+
+    .custom-input-section {
+      padding: 0 32px 16px;
+    }
+
+    .custom-input-section details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 16px;
+    }
+
+    .custom-input-section summary {
+      cursor: pointer;
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .custom-input-section .inner {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .loading {
+      display: none;
+      padding: 40px;
+      text-align: center;
+    }
+
+    .loading.active { display: block; }
+
+    .spinner {
+      width: 32px;
+      height: 32px;
+      border: 3px solid var(--border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto 12px;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--accent);
+      color: white;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.3s;
+      z-index: 100;
+    }
+
+    .toast.show { transform: translateY(0); opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div>
+      <h1>Execufy Content Engine</h1>
+      <div class="subtitle">Generate content ideas for vendor & org acquisition</div>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="btn-primary" onclick="generateAll()">Generate All Ideas</button>
+    </div>
+  </div>
+
+  <div class="controls">
+    <div class="control-group">
+      <label>Content Volume</label>
+      <select id="volume">
+        <option value="5">5 ideas per channel</option>
+        <option value="10" selected>10 ideas per channel</option>
+        <option value="15">15 ideas per channel</option>
+        <option value="20">20 ideas per channel</option>
+      </select>
+    </div>
+    <div class="control-group">
+      <label>Format Focus</label>
+      <select id="formatFocus">
+        <option value="all">All Formats</option>
+        <option value="carousel">Carousels Only</option>
+        <option value="post">Single Posts Only</option>
+        <option value="reel">Reels/Video Only</option>
+        <option value="infographic">Infographics Only</option>
+      </select>
+    </div>
+    <div class="control-group">
+      <label>Tone</label>
+      <select id="tone">
+        <option value="professional">Professional</option>
+        <option value="bold">Bold & Direct</option>
+        <option value="educational">Educational</option>
+        <option value="storytelling">Storytelling</option>
+      </select>
+    </div>
+    <div class="control-group">
+      <label>Quick Generate</label>
+      <div style="display:flex;gap:8px">
+        <button class="btn-vendor" onclick="generateChannel('vendor')">Vendor Ideas</button>
+        <button class="btn-org" onclick="generateChannel('org')">Org Ideas</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="custom-input-section">
+    <details>
+      <summary>Custom Context / Campaign Brief (optional)</summary>
+      <div class="inner">
+        <textarea id="customContext" placeholder="Add any specific context, campaign themes, or messaging pillars you want the ideas to align with...&#10;&#10;e.g., 'We're launching a new vendor tier system' or 'Focus on construction industry vendors'"></textarea>
+      </div>
+    </details>
+  </div>
+
+  <div class="main">
+    <div class="channel" id="vendorChannel">
+      <div class="channel-header">
+        <h2><span class="badge badge-vendor">VENDOR</span> Vendor Acquisition</h2>
+        <button class="btn-outline" style="font-size:12px;padding:6px 12px" onclick="clearChannel('vendor')">Clear</button>
+      </div>
+      <div class="loading" id="vendorLoading">
+        <div class="spinner"></div>
+        <p style="color:var(--text-muted);font-size:13px">Generating vendor content ideas...</p>
+      </div>
+      <div class="ideas-list" id="vendorIdeas">
+        <div class="empty-state">
+          <p>Click "Generate" to create vendor acquisition content ideas</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="channel" id="orgChannel">
+      <div class="channel-header">
+        <h2><span class="badge badge-org">ORG</span> Org Acquisition</h2>
+        <button class="btn-outline" style="font-size:12px;padding:6px 12px" onclick="clearChannel('org')">Clear</button>
+      </div>
+      <div class="loading" id="orgLoading">
+        <div class="spinner"></div>
+        <p style="color:var(--text-muted);font-size:13px">Generating org content ideas...</p>
+      </div>
+      <div class="ideas-list" id="orgIdeas">
+        <div class="empty-state">
+          <p>Click "Generate" to create org acquisition content ideas</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="export-bar">
+    <div class="count" id="selectedCount">0 ideas selected</div>
+    <div class="export-actions">
+      <button class="btn-outline" onclick="selectAll()">Select All</button>
+      <button class="btn-outline" onclick="deselectAll()">Deselect All</button>
+      <button class="btn-primary" onclick="exportCanvaCSV()">Export Canva CSV</button>
+      <button class="btn-outline" onclick="exportJSON()">Export JSON</button>
+      <button class="btn-outline" onclick="copyToClipboard()">Copy Selected</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const selectedIds = new Set();
+    let allIdeas = { vendor: [], org: [] };
+
+    // ==========================================
+    // CONTENT IDEA DATABASE
+    // ==========================================
+
+    const vendorThemes = [
+      {
+        category: "Growth & Revenue",
+        ideas: [
+          {
+            format: "carousel",
+            title: "5 Revenue Streams You're Missing as a Vendor",
+            hook: "Most vendors leave 40% of potential revenue on the table.",
+            slides: [
+              "Hook: Most vendors leave 40% of potential revenue on the table",
+              "Stream 1: Government & enterprise RFPs (they come to YOU)",
+              "Stream 2: Recurring procurement contracts",
+              "Stream 3: Multi-org partnerships via one profile",
+              "Stream 4: Emergency/rush orders at premium rates",
+              "Stream 5: Preferred vendor status = auto-invites",
+              "CTA: Join Execufy and unlock all 5 today"
+            ],
+            cta: "Create your free vendor profile on Execufy"
+          },
+          {
+            format: "post",
+            title: "Stop Chasing Clients. Let Them Find You.",
+            hook: "The best vendors don't cold-call. They get discovered.",
+            description: "Single image post with bold typography. Message: traditional sales is broken for vendors. Smart vendors position themselves where buyers already shop. Execufy puts you in front of orgs actively looking for exactly what you sell.",
+            cta: "Get discovered on Execufy"
+          },
+          {
+            format: "carousel",
+            title: "From Side Hustle to Serious Supplier: A Vendor's Journey",
+            hook: "She started with a catering side gig. Now she supplies 12 organisations.",
+            slides: [
+              "Hook: She started with a catering side gig. Now she supplies 12 organisations.",
+              "Step 1: Created a vendor profile (10 minutes)",
+              "Step 2: Got her first RFP invite within a week",
+              "Step 3: Won a small contract, delivered exceptionally",
+              "Step 4: Got rated 5 stars, became a preferred vendor",
+              "Step 5: Now auto-invited to every relevant opportunity",
+              "Your turn: The platform that grows with you"
+            ],
+            cta: "Start your vendor journey on Execufy"
+          },
+          {
+            format: "reel",
+            title: "POV: You Wake Up to 3 New Contract Opportunities",
+            hook: "When your inbox works FOR you, not against you.",
+            description: "Quick-cut reel showing phone notifications of new RFP invites, quote requests, and contract awards. Relaxed morning routine while business comes in. End screen: 'This is what happens when you list on Execufy.'",
+            cta: "List your business on Execufy"
+          },
+          {
+            format: "infographic",
+            title: "The Cost of NOT Being on a Procurement Platform",
+            hook: "You're spending R15k/month on marketing that doesn't convert.",
+            description: "Split comparison infographic. Left: traditional vendor marketing costs (ads, cold outreach, networking events, proposals that go nowhere). Right: Execufy approach (one profile, direct RFP invites, zero ad spend). Bottom line showing cost savings.",
+            cta: "Switch to smarter vendor marketing"
+          }
+        ]
+      },
+      {
+        category: "Trust & Credibility",
+        ideas: [
+          {
+            format: "carousel",
+            title: "Why Organisations Trust Verified Vendors More",
+            hook: "87% of procurement managers prefer verified vendor profiles.",
+            slides: [
+              "Hook: 87% of procurement managers prefer verified vendor profiles",
+              "Problem: Orgs waste weeks vetting vendors manually",
+              "Solution: Execufy verification badges = instant trust",
+              "What gets verified: Business registration, BEE status, track record",
+              "Result: Verified vendors win 3x more contracts",
+              "The trust shortcut every vendor needs",
+              "CTA: Get verified on Execufy today"
+            ],
+            cta: "Get your verification badge"
+          },
+          {
+            format: "post",
+            title: "Your Competitors Are Already Listed. Are You?",
+            hook: "While you're thinking about it, they're winning contracts.",
+            description: "Bold text post with urgency messaging. Frame it as a competitive advantage that's being claimed by others. FOMO-driven but factual.",
+            cta: "Don't get left behind. Join Execufy."
+          },
+          {
+            format: "carousel",
+            title: "How to Build a 5-Star Vendor Reputation (The Right Way)",
+            hook: "Your online reputation is your new business card.",
+            slides: [
+              "Hook: Your online reputation is your new business card",
+              "Tip 1: Complete 100% of your vendor profile",
+              "Tip 2: Respond to RFPs within 24 hours",
+              "Tip 3: Always deliver ahead of schedule",
+              "Tip 4: Ask for ratings after every completed contract",
+              "Tip 5: Showcase your best work in your portfolio",
+              "The compound effect: Each 5-star review = more invites",
+              "CTA: Start building your reputation on Execufy"
+            ],
+            cta: "Create your profile and start earning reviews"
+          },
+          {
+            format: "story",
+            title: "Quick Poll: What's Your Biggest Challenge as a Vendor?",
+            hook: "We asked 200 vendors. The #1 answer surprised us.",
+            description: "Interactive story with poll sticker. Options: Finding new clients / Getting paid on time / Standing out from competition / Managing quotes & proposals. Follow up with Execufy solving the top answer.",
+            cta: "Execufy solves all four. Link in bio."
+          },
+          {
+            format: "reel",
+            title: "What Procurement Managers Actually Look For in Vendors",
+            hook: "Hint: it's not just the lowest price.",
+            description: "Talking head or text-overlay reel. Quick cuts revealing: 1) Response time 2) Verified credentials 3) Past ratings 4) Profile completeness 5) Portfolio quality. End: 'Nail all 5 with your Execufy profile.'",
+            cta: "Optimise your vendor profile today"
+          }
+        ]
+      },
+      {
+        category: "Industry-Specific",
+        ideas: [
+          {
+            format: "carousel",
+            title: "Construction Vendors: Here's How to Win More Tenders",
+            hook: "The construction industry is moving digital. Are you?",
+            slides: [
+              "Hook: The construction industry is moving digital. Are you?",
+              "The old way: Paper tenders, word-of-mouth, waiting by the phone",
+              "The new way: Digital profiles, instant RFP matching, online bidding",
+              "What construction orgs want: BEE certs, safety records, portfolio",
+              "How Execufy matches you to the right projects",
+              "Real stat: Vendors with complete profiles get 5x more views",
+              "CTA: Build your construction vendor profile now"
+            ],
+            cta: "Join Execufy's construction marketplace"
+          },
+          {
+            format: "post",
+            title: "Catering Vendors: Your Next Corporate Contract Is Waiting",
+            hook: "Corporate catering is a R2.1B industry. Get your slice.",
+            description: "Visually rich post targeting catering vendors. Stats about corporate catering spend + how Execufy connects caterers with orgs running events, conferences, and daily catering needs.",
+            cta: "List your catering business on Execufy"
+          },
+          {
+            format: "carousel",
+            title: "IT Service Providers: Stop Competing on Price Alone",
+            hook: "When every vendor looks the same, the cheapest one wins. Change that.",
+            slides: [
+              "Hook: When every vendor looks the same, the cheapest one wins",
+              "The problem: IT services are commoditised",
+              "The fix: Differentiate with verified skills + case studies",
+              "How Execufy helps: Rich profiles with portfolio & certifications",
+              "Smart matching: Get invited to RFPs that fit YOUR speciality",
+              "Bonus: Ratings from past clients build your moat",
+              "CTA: Stand out from the crowd on Execufy"
+            ],
+            cta: "Create your IT vendor profile"
+          },
+          {
+            format: "infographic",
+            title: "Top 5 Industries Hiring Vendors on Execufy Right Now",
+            hook: "Is your industry on the list?",
+            description: "Visual ranking of top industries actively procuring on the platform. Include: Construction, IT/Tech, Catering & Events, Cleaning & Facilities, Professional Services. Show volume indicators.",
+            cta: "Find opportunities in your industry"
+          },
+          {
+            format: "reel",
+            title: "Day in the Life of an Execufy Vendor",
+            hook: "Morning coffee, 3 new RFP invites, 1 contract signed by lunch.",
+            description: "Aesthetic day-in-the-life reel. Show a vendor checking their Execufy dashboard, reviewing opportunities, submitting a quote, getting a contract notification. Aspirational but realistic.",
+            cta: "Make this your daily routine"
+          }
+        ]
+      },
+      {
+        category: "Education & Value",
+        ideas: [
+          {
+            format: "carousel",
+            title: "Procurement 101: What Every Vendor Should Know",
+            hook: "Understanding procurement = winning more contracts.",
+            slides: [
+              "Hook: Understanding procurement = winning more contracts",
+              "What is procurement? (Simple definition for vendors)",
+              "The procurement cycle: Need > RFP > Evaluate > Award > Deliver",
+              "Where vendors fit in: You're invited at the RFP stage",
+              "How to stand out: Complete profile + fast response + competitive pricing",
+              "Common mistakes: Incomplete profiles, slow responses, no portfolio",
+              "CTA: Master procurement on Execufy"
+            ],
+            cta: "Learn more and join Execufy"
+          },
+          {
+            format: "post",
+            title: "The #1 Reason Vendors Lose Contracts (It's Not Price)",
+            hook: "It's not about being the cheapest. It's about being the readiest.",
+            description: "Myth-busting post. Reveal that incomplete profiles, slow response times, and lack of verified credentials lose more contracts than price. Position Execufy as the fix.",
+            cta: "Get contract-ready on Execufy"
+          },
+          {
+            format: "carousel",
+            title: "How to Write a Winning RFP Response (Step by Step)",
+            hook: "The vendors who win aren't lucky. They're prepared.",
+            slides: [
+              "Hook: The vendors who win aren't lucky. They're prepared.",
+              "Step 1: Read the FULL brief (most vendors skim)",
+              "Step 2: Address every requirement specifically",
+              "Step 3: Lead with relevant experience & case studies",
+              "Step 4: Be transparent on pricing (no hidden costs)",
+              "Step 5: Submit early (shows professionalism)",
+              "Step 6: Follow up with a brief thank-you note",
+              "CTA: Practice on real RFPs. Join Execufy."
+            ],
+            cta: "Start responding to RFPs on Execufy"
+          },
+          {
+            format: "infographic",
+            title: "Vendor Profile Checklist: Score 100% Before You Go Live",
+            hook: "An incomplete profile is an invisible profile.",
+            description: "Visual checklist infographic. Items: Business name & logo, Service categories, Location & delivery areas, BEE certificate, Company registration, Portfolio (3+ items), Pricing guidelines, Contact details. Show percentage completion impact on visibility.",
+            cta: "Complete your profile on Execufy"
+          },
+          {
+            format: "story",
+            title: "True or False: Vendor Myths Busted",
+            hook: "Think you need connections to win contracts? Think again.",
+            description: "Series of story slides with True/False quiz stickers. Myths: 'You need to know someone' (False), 'Lowest price always wins' (False), 'Small vendors can't compete' (False), 'Digital profiles don't matter' (False). Each reveal links back to Execufy.",
+            cta: "Break the myths. Join Execufy."
+          }
+        ]
+      }
+    ];
+
+    const orgThemes = [
+      {
+        category: "Efficiency & Cost",
+        ideas: [
+          {
+            format: "carousel",
+            title: "How Smart Organisations Cut Procurement Costs by 35%",
+            hook: "Your procurement process is bleeding money. Here's the fix.",
+            slides: [
+              "Hook: Your procurement process is bleeding money. Here's the fix.",
+              "The hidden cost: Manual vendor sourcing = 40+ hours/month",
+              "The hidden cost: Rogue spending from unvetted vendors",
+              "The hidden cost: Missed bulk-buy opportunities",
+              "Fix 1: Centralised vendor database (all vetted, all rated)",
+              "Fix 2: Automated RFP distribution to matched vendors",
+              "Fix 3: Compare quotes side-by-side in minutes",
+              "Result: 35% cost reduction on average",
+              "CTA: See Execufy in action"
+            ],
+            cta: "Book a demo of Execufy"
+          },
+          {
+            format: "post",
+            title: "Your Procurement Team Is Spending 60% of Their Time on Admin",
+            hook: "What if they could focus on strategy instead?",
+            description: "Stat-driven post highlighting the admin burden of manual procurement. Position Execufy as the tool that automates the busywork: vendor sourcing, RFP creation, quote comparison, contract management.",
+            cta: "Automate procurement with Execufy"
+          },
+          {
+            format: "carousel",
+            title: "From Spreadsheets to Smart Procurement: A Migration Guide",
+            hook: "Still managing vendors in Excel? There's a better way.",
+            slides: [
+              "Hook: Still managing vendors in Excel? There's a better way",
+              "The spreadsheet trap: Version control nightmares",
+              "The spreadsheet trap: No real-time vendor data",
+              "The spreadsheet trap: Zero audit trail",
+              "Step 1: Import your vendor list to Execufy",
+              "Step 2: Set up automated RFP workflows",
+              "Step 3: Track everything in one dashboard",
+              "Result: Complete visibility + compliance + speed",
+              "CTA: Migrate in under a day. Try Execufy."
+            ],
+            cta: "Start your migration to Execufy"
+          },
+          {
+            format: "reel",
+            title: "Procurement Manager's Monday: Before vs After Execufy",
+            hook: "Monday morning used to mean inbox chaos. Not anymore.",
+            description: "Split-screen reel. Left: frantic spreadsheet scrolling, email chaos, phone calls, paper files. Right: calm dashboard overview, automated alerts, one-click approvals, coffee in hand. Text: 'Execufy changed Mondays.'",
+            cta: "Transform your procurement workflow"
+          },
+          {
+            format: "infographic",
+            title: "The True Cost of Manual Procurement (Per Year)",
+            hook: "It's more than you think. Way more.",
+            description: "Visual breakdown infographic. Categories: Staff hours wasted on sourcing, Overpayment from limited quotes, Compliance risk penalties, Missed savings from no benchmarking. Total it up. Compare with Execufy's subscription cost. Show ROI multiplier.",
+            cta: "Calculate your savings with Execufy"
+          }
+        ]
+      },
+      {
+        category: "Compliance & Governance",
+        ideas: [
+          {
+            format: "carousel",
+            title: "BEE Compliance Made Easy: A Procurement Leader's Guide",
+            hook: "Non-compliance isn't just risky. It's expensive.",
+            slides: [
+              "Hook: Non-compliance isn't just risky. It's expensive.",
+              "The reality: BEE procurement targets are legally mandated",
+              "The problem: Manually tracking vendor BEE status is chaos",
+              "What goes wrong: Outdated certificates, unverified claims",
+              "Execufy solution: Auto-verified BEE certificates",
+              "Execufy solution: Filter vendors by BEE level instantly",
+              "Execufy solution: Compliance reports generated in one click",
+              "CTA: Stay compliant effortlessly with Execufy"
+            ],
+            cta: "Get compliant procurement on Execufy"
+          },
+          {
+            format: "post",
+            title: "Can Your Procurement Process Survive an Audit?",
+            hook: "If the answer isn't an instant 'yes', you have a problem.",
+            description: "Provocative question post targeting compliance officers and procurement heads. Highlight that Execufy provides full audit trails, verified vendor documents, and automated compliance checks.",
+            cta: "Audit-proof your procurement with Execufy"
+          },
+          {
+            format: "carousel",
+            title: "5 Procurement Compliance Red Flags (And How to Fix Them)",
+            hook: "Auditors look for these first. Do you pass?",
+            slides: [
+              "Hook: Auditors look for these first. Do you pass?",
+              "Red Flag 1: No centralised vendor database",
+              "Red Flag 2: Missing or expired vendor documents",
+              "Red Flag 3: No competitive bidding evidence",
+              "Red Flag 4: Unclear approval workflows",
+              "Red Flag 5: No spend tracking or reporting",
+              "The fix: All 5 solved with one platform",
+              "CTA: Fix your compliance gaps with Execufy"
+            ],
+            cta: "Close your compliance gaps today"
+          },
+          {
+            format: "infographic",
+            title: "Procurement Governance Framework (Visual Guide)",
+            hook: "Good governance = good business. Here's the framework.",
+            description: "Clean infographic showing the pillars of procurement governance: Transparency, Competition, Compliance, Accountability, Value for Money. Under each pillar, show how Execufy enables it.",
+            cta: "Build your governance framework on Execufy"
+          },
+          {
+            format: "story",
+            title: "Quick Check: Is Your Vendor Database Compliant?",
+            hook: "3 questions that reveal the truth about your vendor management.",
+            description: "Interactive story series. Q1: Are all vendor BEE certificates current? Q2: Can you produce a full audit trail in 5 minutes? Q3: Do you have competitive quotes for every purchase? Each 'No' reveals a risk. Final slide: Execufy solves all three.",
+            cta: "Fix it with Execufy"
+          }
+        ]
+      },
+      {
+        category: "Talent & Hiring",
+        ideas: [
+          {
+            format: "carousel",
+            title: "Why Top Companies Are Using Execufy for Hiring AND Procurement",
+            hook: "One platform. Two of your biggest operational challenges. Solved.",
+            slides: [
+              "Hook: One platform. Two of your biggest operational challenges.",
+              "Challenge 1: Finding the right talent, fast",
+              "Challenge 2: Sourcing the right vendors, affordably",
+              "Old way: Separate systems, double the admin",
+              "Execufy way: Unified platform for jobs + procurement",
+              "Benefit: Single vendor/talent database",
+              "Benefit: Consistent governance across both",
+              "Benefit: One dashboard, full visibility",
+              "CTA: Consolidate with Execufy"
+            ],
+            cta: "See how Execufy handles both"
+          },
+          {
+            format: "post",
+            title: "Your Next Great Hire Is Already Looking. Are You Visible?",
+            hook: "In a talent-short market, employer brand is everything.",
+            description: "Post targeting HR and org leaders. Message: the best candidates research companies before applying. Your presence on a modern platform signals you're forward-thinking. Execufy puts your org in front of top talent.",
+            cta: "Build your employer brand on Execufy"
+          },
+          {
+            format: "carousel",
+            title: "How to Write Job Posts That Actually Attract A-Players",
+            hook: "Your job post is an ad. Most companies write it like a legal document.",
+            slides: [
+              "Hook: Your job post is an ad. Most companies write it like a legal doc.",
+              "Mistake 1: Leading with requirements instead of impact",
+              "Fix: Start with what they'll BUILD, not what they need",
+              "Mistake 2: Hiding compensation (top talent scrolls past)",
+              "Fix: Be transparent. Salary ranges attract 3x more applicants",
+              "Mistake 3: Generic company description",
+              "Fix: Show culture, mission, real team photos",
+              "Mistake 4: Too many requirements",
+              "Fix: List must-haves only. Trust potential.",
+              "CTA: Post smarter jobs on Execufy"
+            ],
+            cta: "Create a job post on Execufy"
+          },
+          {
+            format: "reel",
+            title: "POV: You're an HR Manager Who Just Discovered Execufy",
+            hook: "Wait... I can manage hiring AND vendors in one place?",
+            description: "Relatable reaction reel. Show HR manager discovering they can post jobs, manage vendors, track procurement, and run compliance reports all in one platform. Genuine 'mind blown' moment. Light, fun tone.",
+            cta: "Try Execufy for your org"
+          },
+          {
+            format: "infographic",
+            title: "The Cost of a Bad Hire vs The Cost of Good Tools",
+            hook: "A bad hire costs 3x their salary. Prevention costs a fraction.",
+            description: "Comparative infographic. Bad hire cost breakdown: recruitment, training, lost productivity, rehiring. vs. Execufy subscription cost showing ROI of better candidate matching and vetting tools.",
+            cta: "Invest in better hiring with Execufy"
+          }
+        ]
+      },
+      {
+        category: "Digital Transformation",
+        ideas: [
+          {
+            format: "carousel",
+            title: "Digital Procurement in 2026: What Leading Orgs Are Doing",
+            hook: "If your procurement is still manual, you're 5 years behind.",
+            slides: [
+              "Hook: If your procurement is still manual, you're 5 years behind.",
+              "Trend 1: AI-powered vendor matching",
+              "Trend 2: Automated compliance checking",
+              "Trend 3: Real-time spend analytics",
+              "Trend 4: Mobile-first procurement workflows",
+              "Trend 5: Integrated vendor + talent platforms",
+              "Where Execufy fits: All 5 trends, one platform",
+              "CTA: Future-proof your procurement with Execufy"
+            ],
+            cta: "Join the digital procurement revolution"
+          },
+          {
+            format: "post",
+            title: "Paper-Based Procurement Is Costing You More Than You Think",
+            hook: "Every paper form is a bottleneck waiting to happen.",
+            description: "Hard-hitting post about the inefficiency of paper and manual procurement. Stats on processing time, error rates, and lost documents. Position Execufy as the modern alternative.",
+            cta: "Go digital with Execufy"
+          },
+          {
+            format: "carousel",
+            title: "How to Get Buy-In for Digital Procurement (From the C-Suite)",
+            hook: "The tech is ready. The budget is there. The blocker? Internal buy-in.",
+            slides: [
+              "Hook: The blocker isn't tech or budget. It's internal buy-in.",
+              "Who you need to convince: CFO, COO, Compliance Head",
+              "For the CFO: Show cost savings (35% average reduction)",
+              "For the COO: Show time savings (60% less admin)",
+              "For Compliance: Show audit-readiness (one-click reports)",
+              "The killer argument: ROI within 3 months",
+              "How to pitch it: Start with a pilot department",
+              "CTA: We'll help you build the business case"
+            ],
+            cta: "Get a custom ROI report from Execufy"
+          },
+          {
+            format: "reel",
+            title: "2020 vs 2026: How Procurement Has Changed",
+            hook: "In 2020 we faxed RFPs. In 2026... well, watch this.",
+            description: "Fun before/after reel. 2020: fax machines, filing cabinets, manual spreadsheets, phone tag. 2026: dashboard views, mobile approvals, AI matching, real-time tracking. Nostalgic but forward-looking tone.",
+            cta: "Welcome to modern procurement"
+          },
+          {
+            format: "infographic",
+            title: "The Digital Procurement Maturity Model",
+            hook: "Where does your org sit? Level 1 or Level 5?",
+            description: "5-level maturity model infographic. Level 1: Paper-based. Level 2: Basic spreadsheets. Level 3: Single-purpose tools. Level 4: Integrated platform. Level 5: AI-powered, fully automated. Execufy positions at Level 4-5.",
+            cta: "Level up with Execufy"
+          }
+        ]
+      }
+    ];
+
+    // ==========================================
+    // IDEA GENERATION ENGINE
+    // ==========================================
+
+    function shuffleArray(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function generateIdeas(channel) {
+      const volume = parseInt(document.getElementById('volume').value);
+      const formatFocus = document.getElementById('formatFocus').value;
+      const themes = channel === 'vendor' ? vendorThemes : orgThemes;
+
+      let pool = [];
+      themes.forEach(theme => {
+        theme.ideas.forEach(idea => {
+          pool.push({ ...idea, category: theme.category, channel });
+        });
+      });
+
+      if (formatFocus !== 'all') {
+        pool = pool.filter(i => i.format === formatFocus);
+      }
+
+      pool = shuffleArray(pool);
+      return pool.slice(0, volume).map((idea, i) => ({
+        ...idea,
+        id: `${channel}-${Date.now()}-${i}`
+      }));
+    }
+
+    // ==========================================
+    // UI RENDERING
+    // ==========================================
+
+    function renderIdeas(channel) {
+      const container = document.getElementById(`${channel}Ideas`);
+      const ideas = allIdeas[channel];
+
+      if (ideas.length === 0) {
+        container.innerHTML = '<div class="empty-state"><p>Click "Generate" to create content ideas</p></div>';
+        return;
+      }
+
+      container.innerHTML = ideas.map(idea => `
+        <div class="idea-card ${selectedIds.has(idea.id) ? 'selected' : ''}" onclick="toggleSelect('${idea.id}')" data-id="${idea.id}">
+          <div class="select-check">${selectedIds.has(idea.id) ? '&#10003;' : ''}</div>
+          <span class="format-tag format-${idea.format}">${idea.format}</span>
+          <span style="font-size:10px;color:var(--text-muted);margin-left:6px">${idea.category}</span>
+          <h4>${idea.title}</h4>
+          <div class="hook">"${idea.hook}"</div>
+          ${idea.description ? `<p>${idea.description}</p>` : ''}
+          ${idea.slides ? `
+            <div class="slides">
+              <ol>${idea.slides.map(s => `<li>${s}</li>`).join('')}</ol>
+            </div>
+          ` : ''}
+          <div class="cta">CTA: ${idea.cta}</div>
+        </div>
+      `).join('');
+    }
+
+    function updateCount() {
+      document.getElementById('selectedCount').textContent = `${selectedIds.size} idea${selectedIds.size !== 1 ? 's' : ''} selected`;
+    }
+
+    // ==========================================
+    // INTERACTIONS
+    // ==========================================
+
+    function toggleSelect(id) {
+      if (selectedIds.has(id)) selectedIds.delete(id);
+      else selectedIds.add(id);
+      renderIdeas('vendor');
+      renderIdeas('org');
+      updateCount();
+    }
+
+    function selectAll() {
+      [...allIdeas.vendor, ...allIdeas.org].forEach(i => selectedIds.add(i.id));
+      renderIdeas('vendor');
+      renderIdeas('org');
+      updateCount();
+    }
+
+    function deselectAll() {
+      selectedIds.clear();
+      renderIdeas('vendor');
+      renderIdeas('org');
+      updateCount();
+    }
+
+    function generateChannel(channel) {
+      const loading = document.getElementById(`${channel}Loading`);
+      const list = document.getElementById(`${channel}Ideas`);
+      loading.classList.add('active');
+      list.style.display = 'none';
+
+      // Brief delay for UX feel
+      setTimeout(() => {
+        allIdeas[channel] = generateIdeas(channel);
+        loading.classList.remove('active');
+        list.style.display = 'flex';
+        renderIdeas(channel);
+        showToast(`Generated ${allIdeas[channel].length} ${channel} ideas`);
+      }, 600);
+    }
+
+    function generateAll() {
+      generateChannel('vendor');
+      setTimeout(() => generateChannel('org'), 300);
+    }
+
+    function clearChannel(channel) {
+      allIdeas[channel] = [];
+      allIdeas[channel].forEach(i => selectedIds.delete(i.id));
+      renderIdeas(channel);
+      updateCount();
+    }
+
+    // ==========================================
+    // EXPORT FUNCTIONS
+    // ==========================================
+
+    function getSelectedIdeas() {
+      return [...allIdeas.vendor, ...allIdeas.org].filter(i => selectedIds.has(i.id));
+    }
+
+    function exportCanvaCSV() {
+      const ideas = getSelectedIdeas();
+      if (ideas.length === 0) {
+        showToast('Select at least one idea to export');
+        return;
+      }
+
+      // Canva Bulk Create CSV format
+      const rows = [['Title', 'Hook', 'Format', 'Channel', 'Category', 'CTA', 'Slide 1', 'Slide 2', 'Slide 3', 'Slide 4', 'Slide 5', 'Slide 6', 'Slide 7', 'Slide 8', 'Slide 9', 'Slide 10', 'Description']];
+
+      ideas.forEach(idea => {
+        const row = [
+          idea.title,
+          idea.hook,
+          idea.format.toUpperCase(),
+          idea.channel.toUpperCase(),
+          idea.category,
+          idea.cta,
+        ];
+        // Add slides (pad to 10)
+        for (let i = 0; i < 10; i++) {
+          row.push(idea.slides ? (idea.slides[i] || '') : '');
+        }
+        row.push(idea.description || '');
+        rows.push(row);
+      });
+
+      const csv = rows.map(r => r.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(',')).join('\n');
+      downloadFile(csv, 'execufy-content-ideas.csv', 'text/csv');
+      showToast(`Exported ${ideas.length} ideas as Canva CSV`);
+    }
+
+    function exportJSON() {
+      const ideas = getSelectedIdeas();
+      if (ideas.length === 0) {
+        showToast('Select at least one idea to export');
+        return;
+      }
+      const json = JSON.stringify(ideas, null, 2);
+      downloadFile(json, 'execufy-content-ideas.json', 'application/json');
+      showToast(`Exported ${ideas.length} ideas as JSON`);
+    }
+
+    function copyToClipboard() {
+      const ideas = getSelectedIdeas();
+      if (ideas.length === 0) {
+        showToast('Select at least one idea to copy');
+        return;
+      }
+
+      const text = ideas.map(idea => {
+        let out = `[${idea.format.toUpperCase()}] ${idea.title}\n`;
+        out += `Channel: ${idea.channel.toUpperCase()} | Category: ${idea.category}\n`;
+        out += `Hook: "${idea.hook}"\n`;
+        if (idea.description) out += `Description: ${idea.description}\n`;
+        if (idea.slides) out += `Slides:\n${idea.slides.map((s, i) => `  ${i + 1}. ${s}`).join('\n')}\n`;
+        out += `CTA: ${idea.cta}`;
+        return out;
+      }).join('\n\n---\n\n');
+
+      navigator.clipboard.writeText(text).then(() => {
+        showToast(`Copied ${ideas.length} ideas to clipboard`);
+      });
+    }
+
+    function downloadFile(content, filename, type) {
+      const blob = new Blob([content], { type });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // ==========================================
+    // TOAST
+    // ==========================================
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2500);
+    }
+  </script>
+</body>
+</html>
